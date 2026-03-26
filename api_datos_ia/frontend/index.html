@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificador IA - Evaluación de Crédito</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Sistema de evaluación de crédito utilizando Inteligencia Artificial">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo-container">
+                <div class="logo-icon"></div>
+                <h1>SmartCredit AI</h1>
+            </div>
+            <p>Evaluación inteligente de riesgo crediticio en tiempo real.</p>
+        </header>
+
+        <main>
+            <div class="form-card">
+                <h2>Ingreso de Datos del Solicitante</h2>
+                <form id="predictionForm">
+                    
+                    <div class="input-group">
+                        <label for="feature_1">Ingreso Anual (Escala 0-100)</label>
+                        <input type="number" id="feature_1" name="feature_1" min="0" max="100" step="0.1" value="60" required>
+                        <span class="tooltip">Representa los ingresos anuales normalizados.</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="feature_2">Historial Crediticio (Escala 0-100)</label>
+                        <input type="number" id="feature_2" name="feature_2" min="0" max="100" step="0.1" value="75" required>
+                        <span class="tooltip">Deuda actual y puntualidad de pagos.</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="feature_3">Estabilidad Laboral (Escala 0-100)</label>
+                        <input type="number" id="feature_3" name="feature_3" min="0" max="100" step="0.1" value="80" required>
+                        <span class="tooltip">Años y tipo de contrato en el trabajo actual.</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="feature_4">Capacidad de Ahorro (Escala 0-100)</label>
+                        <input type="number" id="feature_4" name="feature_4" min="0" max="100" step="0.1" value="50" required>
+                         <span class="tooltip">Porcentaje de ingresos ahorrados mensualmente.</span>
+                    </div>
+
+                    <button type="submit" id="submitBtn">
+                        <span class="btn-text">Consultar al Modelo IA</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </form>
+            </div>
+
+            <div class="result-card hidden" id="resultCard">
+                <h3>Resultado de la Evaluación</h3>
+                <div class="prediction-status" id="predictionStatus">
+                    <!-- Dynamic content -->
+                </div>
+                
+                <div class="probability-container">
+                    <div class="prob-header">
+                        <span>Nivel de Confianza (IA)</span>
+                        <span id="probValue">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-value" id="progressBar"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

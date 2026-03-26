@@ -1,0 +1,15 @@
+# Entorno Virtual
+venv/
+env/
+
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+
+# Docker y Git
+.git/
+.dockerignore
+Dockerfile
+
+# Dependencias locales o configuraciones
+.pytest_cache/
